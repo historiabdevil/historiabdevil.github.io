@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Quartz: 비공개 노트 체크아웃과 빌드 결과
+study-site/content/
+study-site/node_modules/
+study-site/public/
+public/study/

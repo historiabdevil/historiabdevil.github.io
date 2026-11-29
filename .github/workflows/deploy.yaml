@@ -35,6 +35,20 @@ jobs:
           git config --global user.name "git-bot"
           git remote set-url origin "https://x-access-token:${{ secrets.BLOG_SECRET }}@github.com/${{ github.repository }}"
           git commit -am "[no ci]: automated commit submodules" && git push || echo "No changes to commit"
+      # /study/ : 비공개 study-notes를 Quartz로 빌드해 public/study에 넣으면 Astro 빌드가 함께 배포한다
+      - name: Checkout study-notes (private)
+        uses: actions/checkout@v4
+        with:
+          repository: historiabdevil/study-notes
+          ssh-key: ${{ secrets.NOTES_DEPLOY_KEY }}
+          path: study-site/content
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build Quartz into public/study
+        working-directory: study-site
+        run: npm ci && npx quartz build -d content -o ../public/study
       - name: Install, build, and upload your site
         uses: withastro/action@v2
         with:
